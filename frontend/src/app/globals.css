@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/public-sans/400.css';
+@import '@fontsource/public-sans/500.css';
+@import '@fontsource/public-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f5f2;
+  --bg-alt: #ecebe6;
+  --surface: #ffffff;
+  --ink: #1b222b;
+  --ink-soft: #46505c;
+  --muted: #5d6773;
+  --line: #dedcd5;
+  --accent: #ff8a3d;
+  --accent-ink: #1b222b;
+  --accent-wash: #fdeee3;
+  --grid: rgba(27, 34, 43, 0.045);
+}
+.dark {
+  --bg: #12161b;
+  --bg-alt: #181d23;
+  --surface: #1b2128;
+  --ink: #eeece7;
+  --ink-soft: #c3c6ca;
+  --muted: #9aa3ad;
+  --line: #2b323b;
+  --accent: #ff8a3d;
+  --accent-ink: #14181d;
+  --accent-wash: #2a2019;
+  --grid: rgba(238, 236, 231, 0.05);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* Faint engineering-paper grid behind the hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: 48px 0;
+}
+
+/* Section heading with the orange tick rule */
+.tick-rule { position: relative; display: block; width: 88px; height: 1px; margin-top: 14px; background: var(--accent); }
+.tick-rule::before, .tick-rule::after { content: ''; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--accent); }
+.tick-rule::before { left: 0; }
+.tick-rule::after { right: 0; }
+
+.bracket { position: relative; }
+.bracket::before, .bracket::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid var(--accent); pointer-events: none; }
+.bracket::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.bracket::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.bracket > .bracket-tr, .bracket > .bracket-bl { position: absolute; width: 16px; height: 16px; border: 2px solid var(--accent); pointer-events: none; }
+.bracket > .bracket-tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.bracket > .bracket-bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+.pop { animation: pop 0.18s ease-out both; }
