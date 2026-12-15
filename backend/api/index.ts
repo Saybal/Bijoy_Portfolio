@@ -7,5 +7,9 @@ const app = createApp();
 /** Vercel serverless entrypoint for the Express API. */
 export default async function handler(req: Request, res: Response) {
   await connectDb();
-  return app(req, res);
+  await new Promise<void>((resolve) => {
+    res.once('finish', resolve);
+    res.once('close', resolve);
+    app(req, res);
+  });
 }
