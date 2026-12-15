@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApp } from '../src/app.js';
-import { connectDb } from '../src/config/db.js';
+import { createApp } from '../app.js';
+import { connectDb } from '../config/db.js';
 
 const app = createApp();
 let ready: Promise<void> | null = null;
