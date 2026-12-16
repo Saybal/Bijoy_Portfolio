@@ -32,7 +32,7 @@ export interface Profile {
 
 interface ListItem { _id: string; order: number; published: boolean }
 export interface Education extends ListItem {
-  period: string; periodNote: string; degree: string; institution: string; summary: string; tags: string[]; collapsedTagCount: number;
+  period: string; periodNote: string; degree: string; institution: string; logo: ImageAsset | null; summary: string; tags: string[]; collapsedTagCount: number;
 }
 export interface Experience extends ListItem {
   period: string; title: string; organization: string; description: string; isSample: boolean;

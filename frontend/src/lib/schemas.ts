@@ -8,7 +8,7 @@ const url = z.string().trim().url('Enter a full URL, e.g. https://…').refine((
 
 export const educationSchema = z.object({
   period: req('Period', 80), periodNote: opt(60), degree: req('Degree', 160), institution: req('Institution', 300),
-  summary: opt(2000), tags, collapsedTagCount: z.number().int().min(1, 'At least 1').max(50), published: z.boolean(),
+  logo: asset.nullable(), summary: opt(2000), tags, collapsedTagCount: z.number().int().min(1, 'At least 1').max(50), published: z.boolean(),
 });
 export const experienceSchema = z.object({
   period: req('Period', 80), title: req('Job title', 160), organization: req('Organisation', 200),

@@ -63,6 +63,7 @@ export const educationSchema = z.object({
   periodNote: text(60).default(''),
   degree: requiredText(160, 'Degree'),
   institution: requiredText(300, 'Institution'),
+  logo: assetSchema.nullable().default(null),
   summary: text(2000).default(''),
   tags: tagList.default([]),
   collapsedTagCount: z.number().int().min(1).max(50).default(8),

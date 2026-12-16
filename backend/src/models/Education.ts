@@ -1,5 +1,5 @@
 import { Schema, model } from 'mongoose';
-import { listFields } from './shared.js';
+import { assetSchema, listFields } from './shared.js';
 
 const educationSchema = new Schema(
   {
@@ -7,6 +7,7 @@ const educationSchema = new Schema(
     periodNote: { type: String, default: '' },
     degree: { type: String, required: true },
     institution: { type: String, required: true },
+    logo: { type: assetSchema, default: null },
     summary: { type: String, default: '' },
     tags: { type: [String], default: [] },
     collapsedTagCount: { type: Number, default: 8, min: 1, max: 50 },

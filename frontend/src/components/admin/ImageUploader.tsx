@@ -14,7 +14,7 @@ interface Props {
   label: string;
   value: ImageAsset[];
   onChange: (next: ImageAsset[]) => void;
-  folder: 'profile' | 'projects' | 'thesis' | 'contact';
+  folder: 'profile' | 'projects' | 'thesis' | 'contact' | 'education';
   max?: number;
   hint?: string;
   error?: string;

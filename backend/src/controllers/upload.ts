@@ -7,8 +7,9 @@ import { env } from '../config/env.js';
 import { Profile } from '../models/Profile.js';
 import { Project } from '../models/Project.js';
 import { Thesis } from '../models/Thesis.js';
+import { Education } from '../models/Education.js';
 
-const FOLDERS = new Set(['profile', 'projects', 'thesis', 'contact', 'documents']);
+const FOLDERS = new Set(['profile', 'projects', 'thesis', 'contact', 'documents', 'education']);
 
 export const uploadImage = asyncHandler(async (req, res) => {
   if (!req.file) throw ApiError.badRequest('No file received. Choose an image to upload.');
@@ -30,12 +31,13 @@ export const uploadDocument = asyncHandler(async (req, res) => {
 export const removeUpload = asyncHandler(async (req, res) => {
   const { publicId, resourceType } = deleteUploadSchema.parse(req.body);
   if (!publicId.toLowerCase().startsWith(`${env.CLOUDINARY_FOLDER.toLowerCase()}/`)) throw ApiError.forbidden('Not an asset managed by this portfolio');
-  const [profile, project, thesis] = await Promise.all([
+  const [profile, project, thesis, education] = await Promise.all([
     Profile.exists({ $or: [{ 'hero.image.publicId': publicId }, { 'contact.image.publicId': publicId }, { 'cv.publicId': publicId }] }),
     Project.exists({ 'images.publicId': publicId }),
     Thesis.exists({ 'images.publicId': publicId }),
+    Education.exists({ 'logo.publicId': publicId })
   ]);
-  if (profile || project || thesis) throw ApiError.conflict('This file is in use. Remove it from its item and save first.');
+  if (profile || project || thesis || education) throw ApiError.conflict('This file is in use. Remove it from its item and save first.');
   await deleteAsset({ publicId, resourceType });
   res.json({ ok: true });
 });
