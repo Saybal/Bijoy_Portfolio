@@ -45,6 +45,18 @@ export default function ContactAdmin() {
         <div className="max-w-xs"><ImageUploader label="Contact photo" folder="contact" value={p.contact.image ? [p.contact.image] : []} error={errors['contact.image']} onChange={(v) => contact({ image: v[0] ?? null })} /></div>
       </Card>
 
+      <Card title="Full address" description="Your complete postal address. Leave it empty to hide it on the site.">
+        <TextArea
+          label="Address"
+          rows={3}
+          placeholder={'Street and number\nSuburb, State Postcode\nCountry'}
+          hint="A new line stays a new line on the site. Maximum 500 characters."
+          value={p.contact.fullAddress}
+          error={errors['contact.fullAddress']}
+          onChange={(e) => contact({ fullAddress: e.target.value })}
+        />
+      </Card>
+
       <Card title="Social links" description="Each link becomes a button in the contact section. LinkedIn is also linked in the footer."
         actions={<Button disabled={p.socials.length >= 10} onClick={() => patch((x) => ({ ...x, socials: [...x.socials, { label: 'LinkedIn', url: '', platform: 'linkedin' }] }))}><Plus size={15} /> Add link</Button>}>
         {p.socials.length === 0 && <p className="text-[14px] text-muted">No links yet. Add your LinkedIn or Facebook profile.</p>}

@@ -26,7 +26,7 @@ export interface Profile {
   projectCategories: string[];
   cvUrl?: string;
   cv: ImageAsset | null;
-  contact: { headline: string; blurb: string; location: string; email: string; image: ImageAsset | null };
+  contact: { headline: string; blurb: string; location: string; fullAddress: string; email: string; image: ImageAsset | null };
   socials: Social[];
 }
 

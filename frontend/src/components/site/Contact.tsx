@@ -19,13 +19,24 @@ export function ContactSection({ profile }: { profile: Profile }) {
   const otherSocials = socials.filter((s) => s.platform !== 'linkedin' && s.platform !== 'facebook');
   const cvUrl = getCvDownloadUrl(profile);
 
-  const copy = async () => {
+  // const copy = async () => {
+  //   try {
+  //     await navigator.clipboard.writeText(contact.email);
+  //     setCopied(true);
+  //     setTimeout(() => setCopied(false), 2000);
+  //   } catch {
+  //     window.prompt('Copy this email address:', contact.email);
+  //   }
+  // };
+  const [copiedAddress, setCopiedAddress] = useState(false);
+
+  const copyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(contact.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(contact.fullAddress);
+      setCopiedAddress(true);
+      setTimeout(() => setCopiedAddress(false), 2000);
     } catch {
-      window.prompt('Copy this email address:', contact.email);
+      window.prompt('Copy this full address:', contact.fullAddress);
     }
   };
 
@@ -38,10 +49,10 @@ export function ContactSection({ profile }: { profile: Profile }) {
           {contact.location && <p className="mt-3 text-[16px] text-muted">{contact.location}</p>}
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            {contact.email && (
+            {contact.email && contact.fullAddress && (
               <>
                 <a href={`mailto:${contact.email}`} className={primaryBtn}>Email me</a>
-                <button type="button" onClick={copy} className={btn}><span aria-live="polite">{copied ? 'Copied' : 'Copy address'}</span></button>
+                <button type="button" onClick={copyAddress} className={btn}><span aria-live="polite">{copiedAddress ? 'Copied' : 'Copy address'}</span></button>
               </>
             )}
 

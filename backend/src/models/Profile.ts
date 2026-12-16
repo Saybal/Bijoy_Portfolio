@@ -36,6 +36,7 @@ const profileSchema = new Schema(
       headline: { type: String, default: '' },
       blurb: { type: String, default: '' },
       location: { type: String, default: '' },
+      fullAddress: { type: String, default: '' },
       email: { type: String, default: '' },
       image: { type: assetSchema, default: null },
     },

@@ -36,7 +36,7 @@ export const profileSchema = z.object({
   cvUrl: url.or(z.literal('')).default(''),
   cv: asset.nullable(),
   contact: z.object({
-    headline: opt(120), blurb: opt(400), location: opt(120),
+    headline: opt(120), blurb: opt(400), location: opt(120), fullAddress: opt(500),
     email: z.string().trim().email('Enter a valid email address').or(z.literal('')), image: asset.nullable(),
   }),
   socials: z.array(z.object({ label: req('Label', 40), url, platform: z.string() })).max(10),

@@ -9,7 +9,7 @@ export const emptyProfile = (): Profile => ({
   siteTitle: '', metaDescription: '',
   hero: { eyebrow: '', name: '', headline: '', tagline: '', primaryCtaLabel: 'View projects', secondaryCtaLabel: 'Download CV', tertiaryCtaLabel: 'Get in touch', image: null, stats: [] },
   about: '', projectCategories: [], cvUrl: '', cv: null,
-  contact: { headline: '', blurb: '', location: '', email: '', image: null }, socials: [],
+  contact: { headline: '', blurb: '', location: '', fullAddress: '', email: '', image: null }, socials: [],
 });
 
 function mergeProfile(profile: Profile | null): Profile {

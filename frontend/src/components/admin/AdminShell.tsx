@@ -69,11 +69,29 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
 
 function SidebarFooter({ leaving, onLogout }: { leaving: boolean; onLogout: () => void }) {
   return (
-    <div className="flex items-center gap-2 border-t border-line p-3">
-      <a href="/" target="_blank" rel="noopener noreferrer" className="flex h-10 flex-1 items-center justify-center gap-2 rounded-md border border-line text-[13.5px] text-ink hover:border-accent"><ExternalLink size={14} /> View site</a>
-      <button type="button" onClick={onLogout} disabled={leaving} className="flex h-10 items-center gap-2 rounded-md border border-line px-3 text-[13.5px] text-ink hover:border-red-500 disabled:opacity-60"><LogOut size={14} /> {leaving ? 'Signing out…' : 'Sign out'}</button>
-      <ThemeToggle />
+    <div className="space-y-2.5 border-t border-line p-4">
+      <a
+        href="/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-[14.5px] font-semibold text-accent-ink shadow-sm transition hover:-translate-y-px hover:shadow-md hover:brightness-95"
+      >
+        <ExternalLink size={16} /> View site
+      </a>
+
+      <button
+        type="button"
+        onClick={onLogout}
+        disabled={leaving}
+        className="flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-red-300 bg-red-50 px-4 text-[14.5px] font-semibold text-red-700 transition hover:border-red-400 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-950/70"
+      >
+        <LogOut size={16} /> {leaving ? 'Signing out…' : 'Sign out'}
+      </button>
+
+      <div className="flex items-center justify-between pt-1">
+        <span className="text-[13px] text-muted">Theme</span>
+        <ThemeToggle />
+      </div>
     </div>
   );
 }
-
