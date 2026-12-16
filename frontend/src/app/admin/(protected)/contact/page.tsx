@@ -12,18 +12,28 @@ const PLATFORMS: Array<{ value: SocialPlatform; label: string }> = [
 ];
 
 export default function ContactAdmin() {
-  const { profile: p, patch, errors, error, saving, save, reload } = useProfile();
+  const { profile: p, patch, errors, error, saving, saveContact, reload } = useProfile();
   if (error) return <ErrorState message={error} onRetry={reload} />;
   if (!p) return <Spinner />;
   const contact = (c: Partial<typeof p.contact>) => patch((x) => ({ ...x, contact: { ...x.contact, ...c } }));
   const setSocial = (i: number, s: Partial<(typeof p.socials)[number]>) => patch((x) => ({ ...x, socials: x.socials.map((v, j) => (j === i ? { ...v, ...s } : v)) }));
+  const errorList = Object.entries(errors);
 
   return (
-    <form className="space-y-6" noValidate onSubmit={(e) => { e.preventDefault(); void save(); }}>
+    <form className="space-y-6" noValidate onSubmit={(e) => { e.preventDefault(); void saveContact(); }}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><h1 className="text-[24px] font-semibold text-ink">Contact & links</h1><p className="mt-1 text-[14px] text-muted">Your contact details, social profiles and downloadable CV.</p></div>
         <Button variant="primary" type="submit" loading={saving}>Save changes</Button>
       </div>
+
+      {errorList.length > 0 && (
+        <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-4 text-[13.5px] text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+          <p className="font-medium">Could not save changes:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {errorList.map(([path, msg]) => <li key={path}>{msg}</li>)}
+          </ul>
+        </div>
+      )}
 
       <Card title="Contact section">
         <TextInput label="Headline" value={p.contact.headline} error={errors['contact.headline']} onChange={(e) => contact({ headline: e.target.value })} />

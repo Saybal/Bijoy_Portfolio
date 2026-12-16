@@ -29,7 +29,7 @@ export const uploadDocument = asyncHandler(async (req, res) => {
 /** Used to discard an upload the admin never saved. Refuses anything still referenced by live content. */
 export const removeUpload = asyncHandler(async (req, res) => {
   const { publicId, resourceType } = deleteUploadSchema.parse(req.body);
-  if (!publicId.startsWith(`${env.CLOUDINARY_FOLDER}/`)) throw ApiError.forbidden('Not an asset managed by this portfolio');
+  if (!publicId.toLowerCase().startsWith(`${env.CLOUDINARY_FOLDER.toLowerCase()}/`)) throw ApiError.forbidden('Not an asset managed by this portfolio');
   const [profile, project, thesis] = await Promise.all([
     Profile.exists({ $or: [{ 'hero.image.publicId': publicId }, { 'contact.image.publicId': publicId }, { 'cv.publicId': publicId }] }),
     Project.exists({ 'images.publicId': publicId }),

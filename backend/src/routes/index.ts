@@ -2,7 +2,7 @@
 // import rateLimit from 'express-rate-limit';
 // import { getPortfolio } from '../controllers/portfolio.js';
 // import { changePassword, login, logout, me } from '../controllers/auth.js';
-// import { getProfile, updateProfile, profileAssets } from '../controllers/profile.js';
+// import { getProfile, updateContactProfile, updateProfile, profileAssets } from '../controllers/profile.js';
 // import { makeCrud } from '../controllers/crud.js';
 // import { removeUpload, uploadDocument, uploadImage } from '../controllers/upload.js';
 // import { requireAuth } from '../middleware/auth.js';
@@ -68,7 +68,7 @@ import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { getPortfolio } from '../controllers/portfolio.js';
 import { changePassword, login, logout, me } from '../controllers/auth.js';
-import { getProfile, updateProfile, profileAssets } from '../controllers/profile.js';
+import { getProfile, updateContactProfile, updateProfile, profileAssets } from '../controllers/profile.js';
 import { makeCrud } from '../controllers/crud.js';
 import { removeUpload, uploadDocument, uploadImage } from '../controllers/upload.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -107,6 +107,7 @@ admin.use(requireAuth, requireCustomHeader);
 admin.post('/password', changePassword);
 admin.get('/profile', getProfile);
 admin.put('/profile', updateProfile);
+admin.put('/profile/contact', updateContactProfile);
 
 const projectAssets = (d: Record<string, unknown>) => (d.images as ImageAsset[] | undefined) ?? [];
 const resources = {

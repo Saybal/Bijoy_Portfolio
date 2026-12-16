@@ -184,7 +184,7 @@ export const tagList = z.array(requiredText(80)).max(40, 'Max 40 items');
 export const httpUrl = z
   .string()
   .trim()
-  .max(500)
+  .max(2000)
   .url('Enter a valid URL')
   .refine((u) => /^https?:\/\//i.test(u), 'URL must start with http:// or https://');
 
@@ -200,7 +200,11 @@ export const assetSchema = z.object({
       (u) => !env.CLOUDINARY_CLOUD_NAME || u.startsWith(`https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/`),
       'Image must be hosted on Cloudinary',
     ),
-  publicId: z.string().min(1).max(300).refine((p) => p.startsWith(`${env.CLOUDINARY_FOLDER}/`), 'Invalid asset reference'),
+  publicId: z
+    .string()
+    .min(1)
+    .max(300)
+    .refine((p) => p.toLowerCase().startsWith(`${env.CLOUDINARY_FOLDER.toLowerCase()}/`), 'Invalid asset reference'),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
   format: z.string().max(10).optional(),
@@ -275,6 +279,7 @@ export const profileSchema = z.object({
   }),
   about: text(5000).default(''),
   projectCategories: z.array(requiredText(40)).max(20).default([]),
+  cvUrl: httpUrl.or(z.literal('')).default(''),
   cv: assetSchema.nullable().default(null),
   contact: z.object({
     headline: text(120).default(''),
@@ -293,6 +298,13 @@ export const profileSchema = z.object({
     )
     .max(10)
     .default([]),
+});
+
+export const contactProfileSchema = z.object({
+  cvUrl: profileSchema.shape.cvUrl,
+  cv: profileSchema.shape.cv,
+  contact: profileSchema.shape.contact,
+  socials: profileSchema.shape.socials,
 });
 
 export const loginSchema = z.object({
