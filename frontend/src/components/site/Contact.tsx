@@ -11,7 +11,19 @@ const btn = 'inline-flex h-9 cursor-pointer items-center justify-center rounded-
 
 export function ContactSection({ profile }: { profile: Profile }) {
   const { contact, socials, hero } = profile;
-  const [copied, setCopied] = useState(false);
+  const subject = 'Hello from your portfolio';
+  const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent(subject)}`;
+
+  const openEmail = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const ua = navigator.userAgent;
+    const isMobile =
+      /Android|iPhone|iPad|iPod/i.test(ua) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1); // iPads that report themselves as Macs
+    if (isMobile) return; // let mailto: open the phone's default mail app
+    e.preventDefault(); // laptops and desktops: open Gmail in the browser instead
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  };
   const [notice, setNotice] = useState('');
 
   const linkedin = findSocial(socials, 'linkedin');
@@ -19,15 +31,6 @@ export function ContactSection({ profile }: { profile: Profile }) {
   const otherSocials = socials.filter((s) => s.platform !== 'linkedin' && s.platform !== 'facebook');
   const cvUrl = getCvDownloadUrl(profile);
 
-  // const copy = async () => {
-  //   try {
-  //     await navigator.clipboard.writeText(contact.email);
-  //     setCopied(true);
-  //     setTimeout(() => setCopied(false), 2000);
-  //   } catch {
-  //     window.prompt('Copy this email address:', contact.email);
-  //   }
-  // };
   const [copiedAddress, setCopiedAddress] = useState(false);
 
   const copyAddress = async () => {
@@ -51,7 +54,7 @@ export function ContactSection({ profile }: { profile: Profile }) {
           <div className="mt-6 flex flex-wrap items-center gap-2">
             {contact.email && contact.fullAddress && (
               <>
-                <a href={`mailto:${contact.email}`} className={primaryBtn}>Email me</a>
+                <a href={mailtoUrl} onClick={openEmail} className={primaryBtn}>Email me</a>
                 <button type="button" onClick={copyAddress} className={btn}><span aria-live="polite">{copiedAddress ? 'Copied' : 'Copy address'}</span></button>
               </>
             )}
