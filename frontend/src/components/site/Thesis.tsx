@@ -5,7 +5,7 @@ import { ImageGallery } from './ImageGallery';
 export function ThesisSection({ items }: { items: Thesis[] }) {
   if (items.length === 0) return null;
   return (
-    <Section id="research" title="Thesis">
+    <Section id="thesis" title="Thesis">
       <ol className="border-y border-line">
         {items.map((t) => (
           <li key={t._id} className="grid gap-3 border-t border-line py-10 first:border-t-0 md:grid-cols-[170px_minmax(0,1fr)] md:gap-0 md:py-12">

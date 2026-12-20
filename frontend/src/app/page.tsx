@@ -44,7 +44,7 @@ export default async function HomePage() {
     education.length > 0 && { href: '#education', label: 'Education' },
     experience.length > 0 && { href: '#experience', label: 'Experience' },
     projects.length > 0 && { href: '#projects', label: 'Projects' },
-    thesis.length > 0 && { href: '#research', label: 'Research' },
+    thesis.length > 0 && { href: '#thesis', label: 'Thesis' },
     skills.length > 0 && { href: '#skills', label: 'Skills' },
     { href: '#contact', label: 'Contact' },
   ].filter((l): l is { href: string; label: string } => Boolean(l));
